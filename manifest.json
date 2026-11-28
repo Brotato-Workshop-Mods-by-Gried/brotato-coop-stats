@@ -1,0 +1,22 @@
+{
+	"name": "CoopStats",
+	"namespace": "GriEd",
+	"version_number": "0.1.0",
+	"description": "Adds a TEAM page to the stats panel in co-op: how the players' stats combine into the numbers the game uses (enemy count, HP and damage, material value, drop chances, and with the DLCs curse and evolution). Requires Tab Manager.",
+	"website_url": "",
+	"dependencies": ["GriEd-TabManager"],
+	"extra": {
+		"godot": {
+			"authors": ["GriEd"],
+			"optional_dependencies": [],
+			"compatible_game_version": ["1.2.0.4"],
+			"compatible_mod_loader_version": ["6.3.0"],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": ["UI", "QoL"],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}
