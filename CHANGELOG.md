@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.1] - 2026-12-06 – Fix: Game 1.2.0.5 / 1.2.0.6 support
+
+### Fixed
+- **Curse / Evolution switches (game 1.2.0.5):** the Curse, Cursed + evolved
+  and Evolution sections follow the new Item Sets switches, not only the DLCs.
+  The game saves the switches with the run, so a continued run keeps its
+  sections (or stays without them) even if the setting changed in the menu
+  since. Before, a section was also shown with its system turned off.
+- **Enemy HP / Enemy damage in endless:** the curse factor only counts when
+  Curse is on for the run, as in the game since 1.2.0.5.
+- Material value tooltip: the "cursed / evolved enemies" line only shows when
+  one of the two systems is on.
+
+### Changed
+- Manifest: `compatible_game_version` includes 1.2.0.5 and 1.2.0.6.
+
 ## [1.0.0] - 2026-11-28 – First release
 
 - Co-op Stats page in every player's stats carousel in co-op (shop, level-up

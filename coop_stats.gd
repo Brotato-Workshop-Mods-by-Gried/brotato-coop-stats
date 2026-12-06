@@ -7,7 +7,7 @@ extends Reference
 # curse / evolution scene behaviors, the DLC data). Where the game only has
 # the formula inline (main.gd, entity_service.gd, entity_spawner.gd), the
 # formula is mirrored here with the same inputs; the source is named above
-# each function. Checked against game 1.2.0.4.
+# each function. Checked against game 1.2.0.5 / 1.2.0.6.
 #
 # compute() returns:
 #   { header = String, sections = [section, ...] }
@@ -23,6 +23,9 @@ const CS_MULT := "×"
 
 const CS_DLC_CURSE := "abyssal_terrors"
 const CS_DLC_EVOLUTION := "primal_dread"
+# Per-system switches in Item Sets (game 1.2.0.5+), see _system_active().
+const CS_SYSTEM_CURSE := "curse"
+const CS_SYSTEM_EVOLUTION := "evolution"
 
 const CS_MAIN_SCRIPT := "res://main.gd"
 const CS_CURSE_SCENE := "res://effect_behaviors/scenes/curse_scene_effect_behavior.tscn"
@@ -103,8 +106,8 @@ func compute() -> Dictionary:
 	sections.append(_section_materials())
 	sections.append(_section_consumables())
 
-	var has_curse := _has_dlc(CS_DLC_CURSE)
-	var has_evolution := _has_dlc(CS_DLC_EVOLUTION)
+	var has_curse := _system_active(CS_SYSTEM_CURSE)
+	var has_evolution := _system_active(CS_SYSTEM_EVOLUTION)
 	var curse_section = null
 	var evolution_section = null
 	if has_curse:
@@ -169,7 +172,8 @@ func _row_enemy_scaling(health: bool) -> Dictionary:
 
 	var curse_avg: float = Utils.average_all_player_stats(Keys.stat_curse_hash)
 	var curse_factor := 0.0
-	if curse_avg > 0:
+	# Game 1.2.0.5+: the curse factor only counts with Curse on for the run.
+	if curse_avg > 0 and _system_active(CS_SYSTEM_CURSE):
 		curse_factor = sqrt(curse_avg) / (10.0 if health else 25.0)
 	var endless: float
 	if health:
@@ -187,7 +191,9 @@ func _row_enemy_scaling(health: bool) -> Dictionary:
 	for i in _n:
 		var v: float = Utils.get_stat(stat_key, i)
 		row.tip.players.append(_player(i, stat_name, _signed(v) + "%", _col_sign(v, false)))
-	if _endless > 0:
+	if _endless > 0 and not _system_active(CS_SYSTEM_CURSE):
+		row.tip.lines.append("Endless: 1 + %s%s = %s" % [_f2(_endless), " × 2.25" if health else "", _f2(endless)])
+	elif _endless > 0:
 		if health:
 			row.tip.lines.append("Endless: 1 + %s × 2.25 × (1 + √curse ÷ 10) = %s" % [_f2(_endless), _f2(endless)])
 		else:
@@ -257,7 +263,7 @@ func _row_material_value() -> Dictionary:
 	row.tip.lines.append("Co-op bonus: (players ÷ (1 + %s × (players − 1)) − 1) × %s" % [
 		_num(CoopService.additional_enemies_per_coop_player), _num(CoopService.ADDITIONAL_MATERIALS_FACTOR)])
 	row.tip.lines.append("Each material picked up goes to the players in turn (round-robin).")
-	if _has_dlc(CS_DLC_CURSE) or _has_dlc(CS_DLC_EVOLUTION):
+	if _system_active(CS_SYSTEM_CURSE) or _system_active(CS_SYSTEM_EVOLUTION):
 		row.tip.lines.append("Cursed / evolved enemies add their own bonus on top.")
 	return row
 
@@ -785,8 +791,18 @@ func _row_meca_parts(dlc) -> Dictionary:
 
 # --- Run state helpers -------------------------------------------------------------
 
+# Curse / Evolution on for THIS run: the switches as they were when the run
+# started (saved with the run), not the menu selection (PLAN.md › DLC rule).
+func _system_active(system: String) -> bool:
+	var run_stats = RunData.get("active_dlc_stats")   # game 1.2.0.5+
+	if run_stats is Array:
+		return run_stats.has(system)                  # [] = both switches off
+	# Game 1.2.0.4: no switch, the DLC decides.
+	return _has_dlc(CS_DLC_CURSE if system == CS_SYSTEM_CURSE else CS_DLC_EVOLUTION)
+
+
+# DLC active for the run. On 1.2.0.5+ only the fallback of _system_active().
 func _has_dlc(id: String) -> bool:
-	# TODO 1.2.0.5: also check the per-system toggle (see PLAN.md › DLC rule).
 	var ids = RunData.get("active_update_data_ids")
 	if ids is Array and not ids.empty():
 		return id in ids

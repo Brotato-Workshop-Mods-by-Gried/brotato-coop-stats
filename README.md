@@ -5,7 +5,7 @@ level-up screen, end of run) and a tab button with the Community Support icon
 in the co-op pause menu (needs Tab Manager 1.0.2 or newer). It shows how the team's stats
 combine into the numbers the game actually uses. Nothing is shown in solo.
 
-- Game 1.2.0.4, ModLoader 6.3.0
+- Game 1.2.0.4, 1.2.0.5 / 1.2.0.6, ModLoader 6.3.0
 - Requires **Tab Manager** (`GriEd-TabManager`); the page is registered there
   with `SCOPE_COOP_PAGE`, title `Co-op Stats`.
 - Everything the mod adds is prefixed `cs_` / `CS_`.
@@ -24,7 +24,12 @@ First line: `players · wave · danger`. Between waves the values are for the
 | Cursed + evolved (both DLCs) | Spawn chance, Materials |
 | Evolution (Primal Dread) | Team Evolution bar, Evolved enemies, Evolved elites (zones with meca / mutant elites), Meca : Mutant, Meca / Mutant boost, Boss evolved, Evolution fruit, Mutation flask, Meca parts |
 
-DLC sections only show when that DLC is active for the run.
+DLC sections only show when that DLC is active for the run. Since game
+1.2.0.5, Curse and Evolution can also be turned off on their own in Item Sets:
+a section then only shows when its switch is on for the run. The game saves
+the switches with the run, so a continued run keeps its own setting even if it
+was changed in the menu since. With Curse off, endless Enemy HP / damage leave
+out the curse factor (as the game does).
 
 Each row has a tooltip: the formula, the formula with the run's numbers, and
 each player's part (where players' stats feed the row). It shows when

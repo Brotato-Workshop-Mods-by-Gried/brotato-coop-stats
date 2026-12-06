@@ -1,6 +1,6 @@
 extends Node
 
-# Co-op Stats for Brotato (1.2.0.4)
+# Co-op Stats for Brotato (1.2.0.4, 1.2.0.5 / 1.2.0.6)
 # Adds a Co-op Stats page to every player's stats carousel in co-op (through Tab
 # Manager, SCOPE_COOP_PAGE): how the team's stats combine into the numbers the
 # game actually uses. In the co-op pause menu (tab buttons, no carousel) it is
