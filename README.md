@@ -2,7 +2,7 @@
 
 Adds a **Co-op Stats** page to every player's stats carousel in co-op (shop,
 level-up screen, end of run) and a tab button with the Community Support icon
-in the co-op pause menu (needs Tab Manager 1.0.2 or newer). It shows how the team's stats
+in the co-op pause menu (needs Tab Manager). It shows how the team's stats
 combine into the numbers the game actually uses. Nothing is shown in solo.
 
 - Game 1.2.0.4, 1.2.0.5 / 1.2.0.6, ModLoader 6.3.0
